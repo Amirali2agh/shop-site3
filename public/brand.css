@@ -1,1 +1,8 @@
-.brand,.footer img{background:var(--navy);border-radius:7px;padding:6px 9px}.announcement,.nav{font-size:13px}@media(max-width:580px){.announcement,.nav{font-size:12px}.nav{gap:10px}}
+/* عطاری — the wordmark is printed in ink on porcelain, not boxed. */
+.brand img{width:104px;height:auto;filter:brightness(0) saturate(100%) opacity(.86)}
+.footer img{width:96px;filter:brightness(0) saturate(100%) opacity(.8)}
+.announcement,.nav{font-size:12.5px}
+@media(max-width:760px){
+  .announcement,.nav{font-size:12px}
+  .brand img{width:88px}
+}
