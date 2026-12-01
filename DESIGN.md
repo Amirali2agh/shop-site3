@@ -22,8 +22,20 @@ The shop is read like a dispensary ledger: porcelain ground, hairline rules, a s
 - Filters are underline tabs, not pills; the active one keeps a 2px green base.
 - The cart panel is a paper document: ruled summary rows, monospaced values, square controls.
 
-## Layout
+## Composition
 
-- Desktop: 230px sticky index beside the content column; offers four-up, catalog as full-width rows.
-- Tablet: index becomes a three-column block above the content; offers two-up.
-- Phone: categories two-up, catalog rows keep the thumbnail and move the action to a full-width line.
+The page is a document, not a storefront with rules added:
+
+- **Masthead** — the title occupies the left two thirds of a ruled band, the sentence and action sit under it, and the photograph drops to a 230px-wide plate spanning the full measure beneath. There is no image-beside-copy hero.
+- **Ledger** — the catalog carries a real column header (`ردیف / کالا / استعلام / افزودن`) and every row is numbered `01…14` in a 34px gutter in the monospaced voice.
+- **Receipt** — the cart summary is dashed-rule paper with monospaced amounts, not a card.
+- **Index** — the sticky left column stays a ruled list of categories.
+
+## Responsive
+
+- Below 1040px the masthead folds to one column and the plate shrinks to 200px.
+- The ledger header and row numbers retire below 620px, where the action moves to its own full-width line and the thumbnail stays.
+
+## Motion
+
+Nothing translates on hover: rows warm to paper white, titles turn green, and the photograph scales inside its frame. Rules carry the state.
