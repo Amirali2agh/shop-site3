@@ -15,6 +15,31 @@ Demo-product approval and provenance are documented in [`PRODUCT.md`](PRODUCT.md
 - Database constraints reject negative stock, non-positive prices, and a price/currency mismatch. The public API does not accept catalog writes.
 - The catalog endpoint is read-only (`POST /api/products` returns 405). There is no cart persistence, checkout, payment, customer messaging, or production deployment in this change.
 
+## Server cart
+
+The storefront's cart is stored server-side for the session that owns the browser cookie. It holds no customer data, needs no login, and resolves every name, price, availability flag, and total from the catalog — a browser-supplied price, currency, or total is ignored. Unpriced demo variants report an inquiry total (`null`) instead of a number.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/cart/` | Read the cart and its server-computed totals |
+| `DELETE` | `/api/cart/` | Empty the cart |
+| `POST` | `/api/cart/items/` | Add `{"product": "<slug>", "quantity": 1}`; merges repeated adds |
+| `PATCH` | `/api/cart/items/<slug>/` | Set `{"quantity": 2}`; `0` removes the line |
+| `DELETE` | `/api/cart/items/<slug>/` | Remove the line |
+
+Mutations are CSRF-protected: `GET /api/cart/` issues the `csrftoken` cookie the page must echo in `X-CSRFToken`. Products must be active, approved, and in stock; quantities above available stock are rejected without changing the cart. A product with several active variants must be addressed by `{"sku": "..."}` instead of a slug.
+
+The page enables the server cart when `<meta name="shop-api" content="same">` is present (`same` means same origin; any other non-empty value is used as an API origin, and an empty/`off` value keeps the page browser-only). When the API is unreachable the cart keeps working from `localStorage` and the cart summary says the selection is stored in this browser only. Django's development server serves `public/` itself so the page and the API share an origin without CORS:
+
+```bash
+cd backend
+. .venv/bin/activate
+python manage.py seed_demo_catalog   # DEBUG only: the 14 unapproved demo listings
+python manage.py runserver 127.0.0.1:8000
+```
+
+Open `http://127.0.0.1:8000/`. `seed_demo_catalog` exists only to exercise the cart locally; it refuses to run when `DJANGO_DEBUG` is false, never runs from a migration, and does not make the demo listings an approved production catalog.
+
 ## Current storefront preview
 
 ```bash

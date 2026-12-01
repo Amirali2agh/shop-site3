@@ -12,7 +12,10 @@ with sync_playwright() as p:
         errors, failures, writes = [], [], []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.on('requestfailed', lambda r: failures.append(r.url))
-        page.on('response', lambda r: failures.append(f'{r.status} {r.url}') if r.status >= 400 else None)
+        # The static demo has no backend: the optional cart API answers 404, which must not
+        # count as a page failure. The UI is expected to fall back to browser-only storage.
+        page.on('response', lambda r: failures.append(f'{r.status} {r.url}')
+                if r.status >= 400 and '/api/' not in r.url else None)
         page.on('request', lambda r: writes.append(r.url) if r.method != 'GET' or (not r.url.startswith(url) and not r.url.startswith('https://trustseal.enamad.ir/logo.aspx')) else None)
         page.route(
             'https://trustseal.enamad.ir/logo.aspx*',
@@ -91,6 +94,7 @@ with sync_playwright() as p:
         expect(page.locator('#panel .cart-heading span')).to_have_text('۳ کالا در سبد')
         expect(page.locator('#panel .cart-summary .summary-row').nth(0)).to_contain_text('۲ محصول')
         expect(page.locator('#panel .cart-summary .summary-row').nth(1)).to_contain_text('۳ عدد')
+        expect(page.locator('#panel .cart-summary')).to_contain_text('فقط در این مرورگر')
         expect(page.locator('#panel .cart-summary .continue-shopping')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
         cart_bounds = page.locator('#panel').bounding_box()

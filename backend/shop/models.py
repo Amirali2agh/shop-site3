@@ -68,6 +68,38 @@ class ProductVariant(models.Model):
         return f"{self.product.name} — {self.sku}"
 
 
+class Cart(models.Model):
+    """Anonymous cart owned by one Django session; stores no customer data."""
+
+    session_key = models.CharField(max_length=40, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-updated_at", "-pk")
+
+    def __str__(self):
+        return f"Cart {self.session_key}"
+
+
+class CartItem(models.Model):
+    cart = models.ForeignKey(Cart, on_delete=models.CASCADE, related_name="items")
+    variant = models.ForeignKey(ProductVariant, on_delete=models.PROTECT, related_name="cart_items")
+    quantity = models.PositiveIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("variant__sku",)
+        constraints = [
+            models.UniqueConstraint(fields=("cart", "variant"), name="shop_cartitem_one_line_per_variant"),
+            models.CheckConstraint(condition=Q(quantity__gte=1), name="shop_cartitem_quantity_positive"),
+        ]
+
+    def __str__(self):
+        return f"{self.variant.sku} × {self.quantity}"
+
+
 class AppendOnlyModel(models.Model):
     append_only_message = "Records are append-only."
 
