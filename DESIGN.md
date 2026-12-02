@@ -44,3 +44,12 @@ Below 760px an ink bar pins to the bottom of the viewport with the live count in
 ## Motion
 
 Nothing translates on hover: rows warm to paper white, titles turn green, and the photograph scales inside its frame. Rules carry the state.
+## Surfaces
+
+The overlay is a **document**, 760px wide, laid out in columns.
+
+- **Product detail** — a two-column sheet (framed plate beside a numbered specification list) closed by a ruled action row that sits at the inline-end.
+- **Cart** — two columns: the item list on the left, a sticky ruled summary on the right with the actions as a stacked block.
+- **Checkout** — labelled rows: a 112px label column, a full-width field, hairline separation, and actions right-aligned at the foot.
+- **Favourites** — table rows with the plate, the title, and its action in three aligned columns.
+
