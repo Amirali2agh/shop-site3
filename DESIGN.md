@@ -13,7 +13,8 @@ The shop is read like a dispensary ledger: porcelain ground, hairline rules, a s
 - Rules do the layout: 1px hairlines separate every row, section, and field. No card shadows, no rounded panels beyond a 3px corner.
 - A sticky index column on the left (six categories as a ruled list), offers and catalog in one column to its right.
 - The catalog is a list: 84px framed thumbnail, title and key claim, an outlined inquiry stamp, then the add control — scanned top to bottom like a stock sheet.
-- Type is Vazirmatn; the monospaced voice is kept for measured data only — result counts, quantities, totals, order codes.
+- Type is **Shabnam** (SIL OFL, self-hosted) at 15px/1.68 with tighter display tracking; its rounder counters read like a printed leaflet rather than a web default. The monospaced voice is kept for measured data only — result counts, row numbers, quantities, totals, order codes.
+- The product detail is a specification sheet: a framed plate pinned beside a ruled description and a numbered list (`01…`) of specifications, closed by a ruled action row.
 - The wordmark is printed in ink, not boxed.
 
 ## Interaction
@@ -35,6 +36,10 @@ The page is a document, not a storefront with rules added:
 
 - Below 1040px the masthead folds to one column and the plate shrinks to 200px.
 - The ledger header and row numbers retire below 620px, where the action moves to its own full-width line and the thumbnail stays.
+
+## Mobile chrome
+
+Below 760px an ink bar pins to the bottom of the viewport with the live count in the monospaced voice and one "مشاهدهٔ سبد" action on clinical green, its top edge cut by a 2px rule. It retires while the cart dialog is open.
 
 ## Motion
 
