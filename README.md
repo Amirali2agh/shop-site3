@@ -34,7 +34,7 @@ The page enables the server cart when `<meta name="shop-api" content="same">` is
 ```bash
 cd backend
 . .venv/bin/activate
-python manage.py seed_demo_catalog   # DEBUG only: the 14 unapproved demo listings
+python manage.py seed_demo_catalog   # DEBUG only: the 19 unapproved demo listings
 python manage.py runserver 127.0.0.1:8000
 ```
 
